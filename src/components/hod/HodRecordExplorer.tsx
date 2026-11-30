@@ -75,22 +75,22 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
   const { options, selected, matrix } = explorer;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <Filter className="h-5 w-5 text-slate-700" />
+          <Filter className="h-5 w-5 text-slate-700 dark:text-slate-300" />
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Hierarchical Record Explorer
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               Drill down strictly by Stream → Student Name → Year → Semester →
               Subject.
             </p>
           </div>
         </div>
         {loading && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             <span>Updating sheet…</span>
           </span>
@@ -103,7 +103,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
         <div>
           <label
             htmlFor="hod_filter_stream"
-            className="mb-1 block text-xs font-semibold text-slate-700"
+            className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
             1. Stream
           </label>
@@ -119,7 +119,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
                 classroom_id: '',
               })
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
           >
             <option value="ALL">All Streams</option>
             {options.streams.map((streamName) => (
@@ -134,7 +134,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
         <div>
           <label
             htmlFor="hod_filter_student"
-            className="mb-1 block text-xs font-semibold text-slate-700"
+            className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
             2. Student Name
           </label>
@@ -150,7 +150,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
                 classroom_id: '',
               })
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
           >
             <option value="ALL">All Students</option>
             {options.students.map((student) => (
@@ -165,7 +165,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
         <div>
           <label
             htmlFor="hod_filter_year"
-            className="mb-1 block text-xs font-semibold text-slate-700"
+            className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
             3. Year
           </label>
@@ -181,7 +181,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
                 classroom_id: '',
               })
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
           >
             <option value="ALL">All Years</option>
             {options.years.map((y) => {
@@ -201,7 +201,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
         <div>
           <label
             htmlFor="hod_filter_semester"
-            className="mb-1 block text-xs font-semibold text-slate-700"
+            className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
             4. Semester
           </label>
@@ -217,7 +217,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
                 classroom_id: '',
               })
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
           >
             <option value="ALL">All Semesters</option>
             {options.semesters.map((s) => {
@@ -237,7 +237,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
         <div>
           <label
             htmlFor="hod_filter_subject"
-            className="mb-1 block text-xs font-semibold text-slate-700"
+            className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
             5. Subject
           </label>
@@ -254,7 +254,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
               })
             }
             disabled={options.subjects.length === 0}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none disabled:bg-slate-100"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:disabled:bg-slate-800"
           >
             {options.subjects.length === 0 ? (
               <option value="">No matching subjects</option>
@@ -275,7 +275,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
       </div>
 
       {errorMessage && (
-        <p className="mt-4 text-xs font-medium text-rose-700">{errorMessage}</p>
+        <p className="mt-4 text-xs font-medium text-rose-700 dark:text-rose-400">{errorMessage}</p>
       )}
 
       <div className="mt-5">
@@ -287,7 +287,7 @@ export function HodRecordExplorer({ initialExplorer }: HodRecordExplorerProps) {
             showWhatsApp={false}
           />
         ) : (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-8 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-400">
             No classrooms or attendance sheets match the selected filters yet.
           </div>
         )}

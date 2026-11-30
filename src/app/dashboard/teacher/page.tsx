@@ -9,7 +9,7 @@ async function TeacherDashboardContent() {
   const data = await getTeacherDashboardData(supabase, profile.id);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <DashboardHeader
         role={profile.role}
         fullName={profile.full_name}
@@ -31,8 +31,8 @@ export default function TeacherDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8">
-          <div className="mx-auto h-48 max-w-6xl animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <div className="min-h-screen bg-slate-50 p-8 dark:bg-slate-950">
+          <div className="mx-auto h-48 max-w-6xl animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
         </div>
       }
     >

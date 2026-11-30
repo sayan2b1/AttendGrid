@@ -259,10 +259,10 @@ export function OnboardingFlow({
   }
 
   return (
-    <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-6">
         <div className="flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
             <UserCheck className="h-3.5 w-3.5" />
             <span>
               Step {step} of {totalSteps}
@@ -281,8 +281,8 @@ export function OnboardingFlow({
                     isDone
                       ? 'bg-emerald-600 text-white'
                       : isActive
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-200 text-slate-500'
+                        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                        : 'bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                   }`}
                 >
                   {isDone ? <Check className="h-3.5 w-3.5" /> : stepNum}
@@ -292,7 +292,7 @@ export function OnboardingFlow({
           </div>
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           {step === 1
             ? 'Set up your AttendGrid profile'
             : step === 2
@@ -303,7 +303,7 @@ export function OnboardingFlow({
                   : 'Academic & Enrollment Details'
               : 'Bind Smartphone Passkey'}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           {step === 1
             ? 'Select your role and confirm your contact details.'
             : step === 2
@@ -319,9 +319,9 @@ export function OnboardingFlow({
       {errorMessage && (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+          className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -329,7 +329,7 @@ export function OnboardingFlow({
       {step === 1 && (
         <div className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
+            <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Select Your Role
             </label>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -343,13 +343,15 @@ export function OnboardingFlow({
                     onClick={() => setRole(card.role)}
                     className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition ${
                       selected
-                        ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
-                        : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'border-slate-900 bg-slate-900 text-white shadow-xs dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800'
                     }`}
                   >
                     <Icon
                       className={`h-5 w-5 ${
-                        selected ? 'text-white' : 'text-slate-600'
+                        selected
+                          ? 'text-white dark:text-slate-900'
+                          : 'text-slate-600 dark:text-slate-400'
                       }`}
                     />
                     <span className="mt-2.5 text-sm font-semibold">
@@ -357,7 +359,9 @@ export function OnboardingFlow({
                     </span>
                     <span
                       className={`mt-1 text-xs leading-relaxed ${
-                        selected ? 'text-slate-300' : 'text-slate-500'
+                        selected
+                          ? 'text-slate-300 dark:text-slate-600'
+                          : 'text-slate-500 dark:text-slate-400'
                       }`}
                     >
                       {card.description}
@@ -372,7 +376,7 @@ export function OnboardingFlow({
             <div>
               <label
                 htmlFor="full_name"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Full Name
               </label>
@@ -384,14 +388,14 @@ export function OnboardingFlow({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Aarav Sharma"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
               />
             </div>
 
             <div>
               <label
                 htmlFor="gender"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 Gender
               </label>
@@ -401,7 +405,7 @@ export function OnboardingFlow({
                 onChange={(e) =>
                   setGender(e.target.value as (typeof GENDER_OPTIONS)[number])
                 }
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
               >
                 {GENDER_OPTIONS.map((option) => (
                   <option key={option} value={option}>
@@ -415,10 +419,10 @@ export function OnboardingFlow({
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 flex items-center justify-between text-sm font-medium text-slate-700"
+              className="mb-1.5 flex items-center justify-between text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               <span>Email ID</span>
-              <span className="inline-flex items-center gap-1 text-xs font-normal text-slate-500">
+              <span className="inline-flex items-center gap-1 text-xs font-normal text-slate-500 dark:text-slate-400">
                 <Lock className="h-3 w-3" />
                 Locked to signed-in account
               </span>
@@ -429,14 +433,14 @@ export function OnboardingFlow({
               value={email}
               readOnly
               aria-readonly="true"
-              className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-600 focus:outline-none"
+              className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-600 focus:outline-none dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-400"
             />
           </div>
 
           <div>
             <label
               htmlFor="phone_number"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               Phone Number (WhatsApp)
             </label>
@@ -445,7 +449,7 @@ export function OnboardingFlow({
                 aria-label="Country code"
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value)}
-                className="w-36 shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                className="w-36 shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
               >
                 {COUNTRY_CODE_OPTIONS.map((item) => (
                   <option key={item.code} value={item.code}>
@@ -464,10 +468,10 @@ export function OnboardingFlow({
                   setPhoneNumber(e.target.value.replace(/\D/g, ''))
                 }
                 placeholder="9876543210"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
               />
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Used for direct WhatsApp contact links from attendance sheets.
             </p>
           </div>
@@ -476,7 +480,7 @@ export function OnboardingFlow({
             <button
               type="button"
               onClick={handleNextFromStep1}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white dark:focus:ring-slate-400/20"
             >
               <span>Continue</span>
               <ArrowRight className="h-4 w-4" />
@@ -489,13 +493,13 @@ export function OnboardingFlow({
         <form onSubmit={handleSubmitProfile} className="space-y-5" noValidate>
           {role === 'TEACHER' && (
             <div className="space-y-4">
-              <div className="flex items-start gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
-                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-700" />
+              <div className="flex items-start gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-800/60 dark:bg-sky-950/50 dark:text-sky-200">
+                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-700 dark:text-sky-400" />
                 <div>
                   <p className="font-semibold">
                     Multi-Institution Faculty Flexibility
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-sky-800">
+                  <p className="mt-1 text-xs leading-relaxed text-sky-800 dark:text-sky-300">
                     No college or university fields are required for Teacher
                     accounts. Guest and visiting faculty can link to any HoD&apos;s
                     department per classroom from the Teacher Dashboard.
@@ -503,32 +507,32 @@ export function OnboardingFlow({
                 </div>
               </div>
 
-              <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-950/60">
                 <div>
-                  <dt className="text-xs font-medium text-slate-500">
+                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Full Name
                   </dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {fullName.trim()}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-slate-500">Gender</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">
+                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Gender</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {gender}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-slate-500">
+                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Email ID
                   </dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {email}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-slate-500">Phone</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">
+                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Phone</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {countryCode}
                     {phoneNumber.replace(/\D/g, '')}
                   </dd>
@@ -542,7 +546,7 @@ export function OnboardingFlow({
               <div>
                 <label
                   htmlFor="college_name"
-                  className="mb-1.5 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   College Name
                 </label>
@@ -555,14 +559,14 @@ export function OnboardingFlow({
                   onChange={(e) => setCollegeName(e.target.value)}
                   disabled={submitting}
                   placeholder="e.g. St. Xavier's Institute of Technology"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="university_name"
-                  className="mb-1.5 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   Affiliated University Name
                 </label>
@@ -575,14 +579,14 @@ export function OnboardingFlow({
                   onChange={(e) => setUniversityName(e.target.value)}
                   disabled={submitting}
                   placeholder="e.g. Maulana Abul Kalam Azad University of Technology"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="department_name"
-                  className="mb-1.5 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   {role === 'HOD'
                     ? 'Department Name (Department You Head)'
@@ -597,18 +601,18 @@ export function OnboardingFlow({
                   onChange={(e) => setDepartmentName(e.target.value)}
                   disabled={submitting}
                   placeholder="e.g. Computer Science and Engineering"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                 />
               </div>
             </div>
           )}
 
           {role === 'STUDENT' && (
-            <div className="space-y-4 border-t border-slate-200 pt-4">
+            <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-800">
               <div>
                 <label
                   htmlFor="stream_choice"
-                  className="mb-1.5 block text-sm font-medium text-slate-700"
+                  className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   Stream Name
                 </label>
@@ -619,16 +623,16 @@ export function OnboardingFlow({
                     setStreamChoice(e.target.value as StreamChoice)
                   }
                   disabled={submitting}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                 >
                   <option value="SAME_AS_DEPARTMENT">Same as department</option>
                   <option value="OTHER">Other</option>
                 </select>
                 {streamChoice === 'SAME_AS_DEPARTMENT' &&
                   departmentName.trim() && (
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                       Stream will be stored as:{' '}
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-slate-700 dark:text-slate-200">
                         {departmentName.trim()}
                       </span>
                     </p>
@@ -639,7 +643,7 @@ export function OnboardingFlow({
                 <div>
                   <label
                     htmlFor="custom_stream_name"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
+                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Enter Custom Stream Name
                   </label>
@@ -652,7 +656,7 @@ export function OnboardingFlow({
                     onChange={(e) => setCustomStreamName(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. Artificial Intelligence & Machine Learning"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
               )}
@@ -661,7 +665,7 @@ export function OnboardingFlow({
                 <div>
                   <label
                     htmlFor="academic_year"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
+                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Academic Year
                   </label>
@@ -672,7 +676,7 @@ export function OnboardingFlow({
                       setAcademicYear(Number(e.target.value) as AcademicYear)
                     }
                     disabled={submitting}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   >
                     {ACADEMIC_YEAR_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -685,7 +689,7 @@ export function OnboardingFlow({
                 <div>
                   <label
                     htmlFor="semester_term"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
+                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Semester
                   </label>
@@ -696,7 +700,7 @@ export function OnboardingFlow({
                       setSemesterTerm(Number(e.target.value) as SemesterTerm)
                     }
                     disabled={submitting}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   >
                     {SEMESTER_TERM_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -707,9 +711,9 @@ export function OnboardingFlow({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
                 Current Academic Term:{' '}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 dark:text-slate-100">
                   {formattedAcademicTerm}
                 </span>
               </div>
@@ -718,7 +722,7 @@ export function OnboardingFlow({
                 <div>
                   <label
                     htmlFor="class_roll_no"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
+                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Class Roll Number
                   </label>
@@ -731,14 +735,14 @@ export function OnboardingFlow({
                     onChange={(e) => setClassRollNo(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. 24"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="registration_no"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
+                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     College Registration No.
                   </label>
@@ -751,14 +755,14 @@ export function OnboardingFlow({
                     onChange={(e) => setRegistrationNo(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. REG20260042"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="admit_card_no"
-                    className="mb-1.5 block text-sm font-medium text-slate-700"
+                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Student ID / Admit Card No.
                   </label>
@@ -771,7 +775,7 @@ export function OnboardingFlow({
                     onChange={(e) => setAdmitCardNo(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. ADM882190"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
               </div>
@@ -786,7 +790,7 @@ export function OnboardingFlow({
                 setStep(1);
               }}
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back</span>
@@ -795,7 +799,7 @@ export function OnboardingFlow({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white dark:focus:ring-slate-400/20"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>

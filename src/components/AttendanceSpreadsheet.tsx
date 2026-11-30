@@ -252,14 +252,14 @@ export function AttendanceSpreadsheet({
           <button
             type="button"
             onClick={column.getToggleSortingHandler()}
-            className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-slate-900"
+            className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             <span>Class Roll No</span>
-            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+            <ArrowUpDown className="h-3 w-3 text-slate-400 dark:text-slate-500" />
           </button>
         ),
         cell: (info) => (
-          <span className="font-mono font-semibold text-slate-900">
+          <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
             {info.getValue()}
           </span>
         ),
@@ -271,10 +271,10 @@ export function AttendanceSpreadsheet({
           <button
             type="button"
             onClick={column.getToggleSortingHandler()}
-            className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-slate-900"
+            className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             <span>Student Name</span>
-            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+            <ArrowUpDown className="h-3 w-3 text-slate-400 dark:text-slate-500" />
           </button>
         ),
         cell: (info) => {
@@ -283,11 +283,11 @@ export function AttendanceSpreadsheet({
             info.row.original.student_id === highlightStudentId;
           return (
             <div className="flex items-center gap-1.5">
-              <span className="font-medium text-slate-900">
+              <span className="font-medium text-slate-900 dark:text-slate-100">
                 {info.getValue()}
               </span>
               {isSelf && (
-                <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-semibold text-white dark:bg-slate-100 dark:text-slate-900">
                   You
                 </span>
               )}
@@ -303,10 +303,10 @@ export function AttendanceSpreadsheet({
         id: `session_${session.id}`,
         header: () => (
           <div className="text-center leading-tight">
-            <div className="font-mono text-[11px] font-semibold text-slate-700">
+            <div className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
               {session.session_date}
             </div>
-            <div className="text-[10px] font-normal text-slate-500">
+            <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">
               {session.start_time.slice(0, 5)}
               {session.status === 'LIVE' ? ' · LIVE' : ''}
             </div>
@@ -323,15 +323,15 @@ export function AttendanceSpreadsheet({
             return (
               <div className="text-center font-mono text-xs font-semibold tabular-nums">
                 {value === 1 ? (
-                  <span className="inline-block min-w-6 rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                  <span className="inline-block min-w-6 rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                     1
                   </span>
                 ) : value === 0 ? (
-                  <span className="inline-block min-w-6 rounded bg-rose-50 px-1.5 py-0.5 text-rose-700">
+                  <span className="inline-block min-w-6 rounded bg-rose-50 px-1.5 py-0.5 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                     0
                   </span>
                 ) : (
-                  <span className="text-slate-400">—</span>
+                  <span className="text-slate-400 dark:text-slate-500">—</span>
                 )}
               </div>
             );
@@ -346,10 +346,10 @@ export function AttendanceSpreadsheet({
                 title={`Click to toggle to ${value === 1 ? 0 : 1}`}
                 className={`inline-flex min-w-7 items-center justify-center rounded border px-1.5 py-0.5 font-mono text-xs font-bold tabular-nums transition ${
                   value === 1
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60'
                     : value === 0
-                      ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
-                      : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100'
+                      ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/60'
+                      : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700'
                 }`}
               >
                 {isBusy ? (
@@ -373,7 +373,7 @@ export function AttendanceSpreadsheet({
         cell: (info) => {
           const row = info.row.original;
           return (
-            <div className="text-center font-mono text-xs font-semibold tabular-nums text-slate-800">
+            <div className="text-center font-mono text-xs font-semibold tabular-nums text-slate-800 dark:text-slate-200">
               {row.totalPresent} / {row.totalRecordedSessions}
             </div>
           );
@@ -386,17 +386,17 @@ export function AttendanceSpreadsheet({
           <button
             type="button"
             onClick={column.getToggleSortingHandler()}
-            className="mx-auto inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-slate-900"
+            className="mx-auto inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             <span>Attendance %</span>
-            <ArrowUpDown className="h-3 w-3 text-slate-400" />
+            <ArrowUpDown className="h-3 w-3 text-slate-400 dark:text-slate-500" />
           </button>
         ),
         cell: (info) => {
           const pct = info.getValue();
           if (pct === null) {
             return (
-              <div className="text-center text-xs text-slate-400">—</div>
+              <div className="text-center text-xs text-slate-400 dark:text-slate-500">—</div>
             );
           }
 
@@ -406,8 +406,8 @@ export function AttendanceSpreadsheet({
               <span
                 className={`inline-block min-w-16 rounded-md border px-2 py-0.5 text-center font-mono text-xs font-bold tabular-nums ${
                   isBelowThreshold
-                    ? 'border-rose-200 bg-rose-50 text-rose-700'
-                    : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                    ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300'
+                    : 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300'
                 }`}
               >
                 {pct.toFixed(1)}%
@@ -431,7 +431,7 @@ export function AttendanceSpreadsheet({
                 : '';
               if (!sanitized) {
                 return (
-                  <div className="text-center text-xs text-slate-400">—</div>
+                  <div className="text-center text-xs text-slate-400 dark:text-slate-500">—</div>
                 );
               }
               const href = buildWhatsAppUrl(
@@ -447,7 +447,7 @@ export function AttendanceSpreadsheet({
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>Chat</span>
@@ -486,21 +486,21 @@ export function AttendanceSpreadsheet({
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
           <span>
-            <strong className="text-slate-900">{computedRows.length}</strong>{' '}
+            <strong className="text-slate-900 dark:text-slate-100">{computedRows.length}</strong>{' '}
             student(s)
           </span>
           <span>·</span>
           <span>
-            <strong className="text-slate-900">{matrix.sessions.length}</strong>{' '}
+            <strong className="text-slate-900 dark:text-slate-100">{matrix.sessions.length}</strong>{' '}
             session(s)
           </span>
           {editable && (
             <>
               <span>·</span>
-              <span className="text-slate-500">
+              <span className="text-slate-500 dark:text-slate-400">
                 Click any <code className="font-mono">1</code>/
                 <code className="font-mono">0</code> cell to override manually
               </span>
@@ -510,10 +510,10 @@ export function AttendanceSpreadsheet({
 
         <div className="flex flex-wrap items-center gap-2.5">
           {editable ? (
-            <div className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5">
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-900">
               <label
                 htmlFor={`threshold-${matrix.classroom_id}`}
-                className="text-xs font-medium text-slate-600"
+                className="text-xs font-medium text-slate-600 dark:text-slate-300"
               >
                 Min %:
               </label>
@@ -528,18 +528,18 @@ export function AttendanceSpreadsheet({
                   setThresholdSavedMsg(null);
                   setThresholdInput(e.target.value);
                 }}
-                className="w-16 rounded border border-slate-200 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-slate-900 focus:border-slate-900 focus:outline-none"
+                className="w-16 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
               />
               <button
                 type="button"
                 onClick={handleSaveThreshold}
                 disabled={savingThreshold}
-                className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
+                className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
               >
                 {savingThreshold ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
                 ) : thresholdSavedMsg ? (
-                  <Check className="h-3 w-3 text-emerald-400" />
+                  <Check className="h-3 w-3 text-emerald-400 dark:text-emerald-600" />
                 ) : (
                   <Save className="h-3 w-3" />
                 )}
@@ -547,7 +547,7 @@ export function AttendanceSpreadsheet({
               </button>
             </div>
           ) : (
-            <span className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+            <span className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
               Min Eligibility: <strong>{liveThreshold}%</strong>
             </span>
           )}
@@ -556,7 +556,7 @@ export function AttendanceSpreadsheet({
             type="button"
             onClick={() => exportAttendanceMatrixToCsv(liveMatrix)}
             disabled={computedRows.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-xs transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-xs transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export .CSV</span>
@@ -567,28 +567,28 @@ export function AttendanceSpreadsheet({
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {/* Excel-Style Matrix Table */}
       {computedRows.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
           No approved students in this selection yet.
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-slate-100/90">
+            <thead className="bg-slate-100/90 dark:bg-slate-800/90">
               {table.getHeaderGroups().map((headerGroup) => (
-                <tr key={headerGroup.id} className="border-b border-slate-200">
+                <tr key={headerGroup.id} className="border-b border-slate-200 dark:border-slate-700">
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
-                      className="whitespace-nowrap border-r border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-700 last:border-r-0"
+                      className="whitespace-nowrap border-r border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-700 last:border-r-0 dark:border-slate-700 dark:text-slate-300"
                     >
                       {header.isPlaceholder
                         ? null
@@ -601,7 +601,7 @@ export function AttendanceSpreadsheet({
                 </tr>
               ))}
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {table.getRowModel().rows.map((row) => {
                 const isHighlighted =
                   highlightStudentId &&
@@ -611,14 +611,14 @@ export function AttendanceSpreadsheet({
                     key={row.id}
                     className={
                       isHighlighted
-                        ? 'bg-sky-50/50 hover:bg-sky-50'
-                        : 'hover:bg-slate-50/80'
+                        ? 'bg-sky-50/50 hover:bg-sky-50 dark:bg-sky-950/30 dark:hover:bg-sky-950/50'
+                        : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/60'
                     }
                   >
                     {row.getAllCells().map((cell) => (
                       <td
                         key={cell.id}
-                        className="whitespace-nowrap border-r border-slate-200 px-3 py-2 last:border-r-0"
+                        className="whitespace-nowrap border-r border-slate-200 px-3 py-2 last:border-r-0 dark:border-slate-800"
                       >
                         {flexRender(
                           cell.column.columnDef.cell,

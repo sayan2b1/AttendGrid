@@ -240,21 +240,21 @@ export function CreateClassroomModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs dark:bg-black/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-classroom-title"
     >
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-7">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
           <div>
             <h2
               id="create-classroom-title"
-              className="text-xl font-bold tracking-tight text-slate-900"
+              className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100"
             >
               Create a Classroom
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
               Link via the HoD&apos;s 8-character Department ID or enter
               institution details manually.
             </p>
@@ -263,7 +263,7 @@ export function CreateClassroomModal({
             type="button"
             onClick={handleClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
           </button>
@@ -274,8 +274,8 @@ export function CreateClassroomModal({
             <div
               className={`rounded-xl border p-4 ${
                 createdResult.isActive
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-                  : 'border-amber-200 bg-amber-50 text-amber-900'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200'
+                  : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -295,11 +295,11 @@ export function CreateClassroomModal({
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-950/60">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 8-Character Classroom ID Code
               </p>
-              <p className="mt-1.5 font-mono text-2xl font-bold tracking-[0.25em] text-slate-900">
+              <p className="mt-1.5 font-mono text-2xl font-bold tracking-[0.25em] text-slate-900 dark:text-slate-100">
                 {createdResult.classroomCode}
               </p>
             </div>
@@ -308,7 +308,7 @@ export function CreateClassroomModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
               >
                 Done
               </button>
@@ -319,28 +319,28 @@ export function CreateClassroomModal({
             {errorMessage && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+                className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {/* Fast Path: 8-char HoD Department ID */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <label
                   htmlFor="dept_code"
-                  className="flex items-center gap-1.5 text-sm font-semibold text-slate-800"
+                  className="flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200"
                 >
-                  <KeyRound className="h-4 w-4 text-slate-600" />
+                  <KeyRound className="h-4 w-4 text-slate-600 dark:text-slate-400" />
                   <span>HoD Department ID (Fast Path)</span>
                 </label>
                 {lockedDept && (
                   <button
                     type="button"
                     onClick={handleUnlockDepartment}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
                   >
                     <Unlock className="h-3.5 w-3.5" />
                     <span>Clear &amp; Enter Manually</span>
@@ -363,8 +363,8 @@ export function CreateClassroomModal({
                   placeholder="e.g. CSE84K2P"
                   className={`w-full rounded-xl border px-3.5 py-2 font-mono text-sm uppercase tracking-wider focus:outline-none ${
                     lockedDept
-                      ? 'cursor-not-allowed border-emerald-300 bg-emerald-50/70 text-emerald-900'
-                      : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10'
+                      ? 'cursor-not-allowed border-emerald-300 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-200'
+                      : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20'
                   }`}
                 />
                 {!lockedDept && (
@@ -372,7 +372,7 @@ export function CreateClassroomModal({
                     type="button"
                     onClick={handleLookupDeptCode}
                     disabled={lookingUp || deptCode.trim().length !== 8}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
                   >
                     {lookingUp ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -385,7 +385,7 @@ export function CreateClassroomModal({
               </div>
 
               {lockedDept && (
-                <div className="mt-2.5 flex items-center gap-2 text-xs text-emerald-800">
+                <div className="mt-2.5 flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300">
                   <Lock className="h-3.5 w-3.5 shrink-0" />
                   <span>
                     Institution fields auto-filled and locked.{' '}
@@ -404,7 +404,7 @@ export function CreateClassroomModal({
               <div>
                 <label
                   htmlFor="classroom_college"
-                  className="mb-1 block text-sm font-medium text-slate-700"
+                  className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   College Name
                 </label>
@@ -420,8 +420,8 @@ export function CreateClassroomModal({
                   placeholder="Enter exact College Name"
                   className={`w-full rounded-xl border px-3.5 py-2 text-sm focus:outline-none ${
                     lockedDept
-                      ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600'
-                      : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10'
+                      ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-400'
+                      : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20'
                   }`}
                 />
               </div>
@@ -430,7 +430,7 @@ export function CreateClassroomModal({
                 <div>
                   <label
                     htmlFor="classroom_university"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Affiliated University Name
                   </label>
@@ -446,8 +446,8 @@ export function CreateClassroomModal({
                     placeholder="Enter Affiliated University"
                     className={`w-full rounded-xl border px-3.5 py-2 text-sm focus:outline-none ${
                       lockedDept
-                        ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600'
-                        : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10'
+                        ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-400'
+                        : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20'
                     }`}
                   />
                 </div>
@@ -455,7 +455,7 @@ export function CreateClassroomModal({
                 <div>
                   <label
                     htmlFor="classroom_department"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Department Name
                   </label>
@@ -471,8 +471,8 @@ export function CreateClassroomModal({
                     placeholder="Enter Department Name"
                     className={`w-full rounded-xl border px-3.5 py-2 text-sm focus:outline-none ${
                       lockedDept
-                        ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600'
-                        : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10'
+                        ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-400'
+                        : 'border-slate-300 bg-white text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20'
                     }`}
                   />
                 </div>
@@ -480,11 +480,11 @@ export function CreateClassroomModal({
             </div>
 
             {/* Course Metadata */}
-            <div className="space-y-4 border-t border-slate-200 pt-4">
+            <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-800">
               <div>
                 <label
                   htmlFor="classroom_stream_choice"
-                  className="mb-1 block text-sm font-medium text-slate-700"
+                  className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   Stream Name
                 </label>
@@ -497,16 +497,16 @@ export function CreateClassroomModal({
                     )
                   }
                   disabled={submitting}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                 >
                   <option value="SAME_AS_DEPARTMENT">Same as department</option>
                   <option value="OTHER">Other</option>
                 </select>
                 {streamChoice === 'SAME_AS_DEPARTMENT' &&
                   departmentName.trim() && (
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                       Stream will be stored as:{' '}
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-slate-700 dark:text-slate-200">
                         {departmentName.trim()}
                       </span>
                     </p>
@@ -517,7 +517,7 @@ export function CreateClassroomModal({
                 <div>
                   <label
                     htmlFor="classroom_custom_stream"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Custom Stream Name
                   </label>
@@ -530,7 +530,7 @@ export function CreateClassroomModal({
                     onChange={(e) => setCustomStreamName(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. Data Science"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
               )}
@@ -539,7 +539,7 @@ export function CreateClassroomModal({
                 <div>
                   <label
                     htmlFor="classroom_year"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Academic Year
                   </label>
@@ -550,7 +550,7 @@ export function CreateClassroomModal({
                       setAcademicYear(Number(e.target.value) as AcademicYear)
                     }
                     disabled={submitting}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   >
                     {ACADEMIC_YEAR_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -563,7 +563,7 @@ export function CreateClassroomModal({
                 <div>
                   <label
                     htmlFor="classroom_sem"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Semester
                   </label>
@@ -574,7 +574,7 @@ export function CreateClassroomModal({
                       setSemesterTerm(Number(e.target.value) as SemesterTerm)
                     }
                     disabled={submitting}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   >
                     {SEMESTER_TERM_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -585,9 +585,9 @@ export function CreateClassroomModal({
                 </div>
               </div>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Formatted Term:{' '}
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-slate-800 dark:text-slate-200">
                   {formatYearAndSemester(academicYear, semesterTerm)}
                 </span>
               </p>
@@ -596,7 +596,7 @@ export function CreateClassroomModal({
                 <div>
                   <label
                     htmlFor="subject_code"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Subject Code
                   </label>
@@ -609,14 +609,14 @@ export function CreateClassroomModal({
                     onChange={(e) => setSubjectCode(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. CS501"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="subject_name"
-                    className="mb-1 block text-sm font-medium text-slate-700"
+                    className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300"
                   >
                     Subject / Course Name
                   </label>
@@ -629,25 +629,25 @@ export function CreateClassroomModal({
                     onChange={(e) => setSubjectName(e.target.value)}
                     disabled={submitting}
                     placeholder="e.g. Operating Systems"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-4">
+            <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <button
                 type="button"
                 onClick={handleClose}
                 disabled={submitting}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
               >
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{submitting ? 'Creating…' : 'Create Classroom'}</span>

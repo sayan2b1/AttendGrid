@@ -384,7 +384,7 @@ export function StudentScannerModal({
 
   return (
     <>
-      <div className="rounded-2xl border border-slate-900/10 bg-slate-900 p-6 text-white shadow-sm">
+      <div className="rounded-2xl border border-slate-900/10 bg-slate-900 p-6 text-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -433,17 +433,17 @@ export function StudentScannerModal({
 
       {phase !== 'closed' && phase !== 'locating' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs dark:bg-black/75"
           role="dialog"
           aria-modal="true"
           aria-labelledby="student-scanner-title"
         >
-          <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+          <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
               <div>
                 <h2
                   id="student-scanner-title"
-                  className="text-lg font-bold text-slate-900"
+                  className="text-lg font-bold text-slate-900 dark:text-slate-100"
                 >
                   {phase === 'confirm' || phase === 'marking'
                     ? 'Confirm Attendance'
@@ -451,7 +451,7 @@ export function StudentScannerModal({
                       ? 'Attendance Recorded'
                       : 'Scan Classroom QR Code'}
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   Zero-log check: GPS &amp; passkey verified ephemerally only.
                 </p>
               </div>
@@ -460,7 +460,7 @@ export function StudentScannerModal({
                 onClick={handleClose}
                 disabled={phase === 'marking'}
                 aria-label="Close scanner modal"
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40"
+                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -469,9 +469,9 @@ export function StudentScannerModal({
             {errorMessage && (
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
+                className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
                 <span>{errorMessage}</span>
               </div>
             )}
@@ -479,29 +479,29 @@ export function StudentScannerModal({
             {phase === 'scan' && (
               <div className="mt-4 space-y-5">
                 {coords && (
-                  <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs text-emerald-800">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     <span>
                       Precise GPS locked (±{Math.round(coords.accuracy)}m)
                     </span>
                   </div>
                 )}
 
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950 dark:border-slate-700">
                   <div id={readerElementId} className="min-h-[240px] w-full" />
                 </div>
 
                 {cameraWarning && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                    <Camera className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200">
+                    <Camera className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                     <span>{cameraWarning}</span>
                   </div>
                 )}
 
-                <div className="border-t border-slate-200 pt-4">
+                <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
                   <label
                     htmlFor="manual_attendance_code"
-                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300"
                   >
                     Unable to scan? Enter 6-digit code manually
                   </label>
@@ -517,12 +517,12 @@ export function StudentScannerModal({
                         )
                       }
                       placeholder="e.g. A7K92P"
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm uppercase tracking-[0.2em] text-slate-900 placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-sm uppercase tracking-[0.2em] text-slate-900 placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400 dark:focus:ring-slate-400/20"
                     />
                     <button
                       type="submit"
                       disabled={manualCode.trim().length !== 6}
-                      className="shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="shrink-0 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
                     >
                       Verify
                     </button>
@@ -533,8 +533,8 @@ export function StudentScannerModal({
 
             {phase === 'resolving' && (
               <div className="flex flex-col items-center py-10 text-center">
-                <Loader2 className="h-8 w-8 animate-spin text-slate-900" />
-                <p className="mt-3 text-sm font-medium text-slate-700">
+                <Loader2 className="h-8 w-8 animate-spin text-slate-900 dark:text-slate-100" />
+                <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300">
                   Verifying live session code…
                 </p>
               </div>
@@ -542,16 +542,16 @@ export function StudentScannerModal({
 
             {(phase === 'confirm' || phase === 'marking') && resolved && (
               <div className="mt-5 space-y-5">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <span className="rounded-md bg-white px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
+                  <span className="rounded-md bg-white px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
                     {resolved.subject_code}
                   </span>
-                  <h3 className="mt-2 text-lg font-bold text-slate-900">
+                  <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-slate-100">
                     {resolved.subject_name}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Code:{' '}
-                    <span className="font-mono font-semibold text-slate-800">
+                    <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
                       {resolved.code}
                     </span>
                   </p>
@@ -584,7 +584,7 @@ export function StudentScannerModal({
                     setPhase('scan');
                   }}
                   disabled={phase === 'marking'}
-                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                 >
                   Scan or Enter a Different Code
                 </button>
@@ -593,9 +593,9 @@ export function StudentScannerModal({
 
             {phase === 'success' && resolved && (
               <div className="mt-5 space-y-5">
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-200">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     <div>
                       <h3 className="text-sm font-bold">
                         Marked Present (1)
@@ -613,7 +613,7 @@ export function StudentScannerModal({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+                  className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
                 >
                   Done
                 </button>
