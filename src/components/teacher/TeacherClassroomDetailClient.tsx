@@ -1,0 +1,764 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  AlertCircle,
+  ArrowLeft,
+  CalendarPlus,
+  Check,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Megaphone,
+  Table2,
+  UserCheck,
+  Users,
+  X,
+} from 'lucide-react';
+import { AttendanceSpreadsheet } from '@/components/AttendanceSpreadsheet';
+import { CopyCodeButton } from '@/components/CopyCodeButton';
+import { TeacherAttendanceModal } from '@/components/TeacherAttendanceModal';
+import { formatYearAndSemester } from '@/lib/academic/format';
+import type { TeacherClassroomDetailData } from '@/lib/data/dashboards';
+
+interface TeacherClassroomDetailClientProps {
+  data: TeacherClassroomDetailData;
+}
+
+type DetailTab = 'attendance' | 'requests' | 'schedule';
+
+export function TeacherClassroomDetailClient({
+  data,
+}: TeacherClassroomDetailClientProps) {
+  const router = useRouter();
+  const { classroom, department, enrollments, matrix, schedules, announcements } =
+    data;
+
+  const pendingEnrollments = enrollments.filter((e) => e.status === 'PENDING');
+  const approvedEnrollments = enrollments.filter(
+    (e) => e.status === 'APPROVED'
+  );
+  const rejectedEnrollments = enrollments.filter(
+    (e) => e.status === 'REJECTED'
+  );
+
+  const [activeTab, setActiveTab] = useState<DetailTab>('attendance');
+  const [busyStudentId, setBusyStudentId] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Schedule form state
+  const [scheduledDate, setScheduledDate] = useState('');
+  const [startTime, setStartTime] = useState('');
+  const [endTime, setEndTime] = useState('');
+  const [topic, setTopic] = useState('');
+  const [savingSchedule, setSavingSchedule] = useState(false);
+  const [scheduleSuccess, setScheduleSuccess] = useState<string | null>(null);
+
+  // Announcement form state
+  const [annTitle, setAnnTitle] = useState('');
+  const [annMessage, setAnnMessage] = useState('');
+  const [sendingAnn, setSendingAnn] = useState(false);
+  const [annSuccess, setAnnSuccess] = useState<string | null>(null);
+
+  async function handleEnrollmentAction(
+    studentId: string,
+    action: 'APPROVE' | 'REJECT'
+  ) {
+    setErrorMessage(null);
+    setBusyStudentId(studentId);
+
+    try {
+      const res = await fetch('/api/teacher/enrollments', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          classroom_id: classroom.id,
+          student_id: studentId,
+          action,
+        }),
+      });
+
+      const result = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (!res.ok) {
+        setErrorMessage(result.error ?? 'Could not update student enrollment.');
+        setBusyStudentId(null);
+        return;
+      }
+
+      setBusyStudentId(null);
+      router.refresh();
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Network error updating request.'
+      );
+      setBusyStudentId(null);
+    }
+  }
+
+  async function handleCreateSchedule(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErrorMessage(null);
+    setScheduleSuccess(null);
+
+    if (!scheduledDate || !startTime) {
+      setErrorMessage('Schedule Date and Start Time are required.');
+      return;
+    }
+
+    setSavingSchedule(true);
+    try {
+      const res = await fetch('/api/schedules', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          classroom_id: classroom.id,
+          scheduled_date: scheduledDate,
+          start_time: startTime,
+          end_time: endTime,
+          topic: topic.trim(),
+        }),
+      });
+
+      const result = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setErrorMessage(result.error ?? 'Failed to schedule class.');
+        setSavingSchedule(false);
+        return;
+      }
+
+      setScheduleSuccess(
+        'Class scheduled and enrolled students have been notified.'
+      );
+      setScheduledDate('');
+      setStartTime('');
+      setEndTime('');
+      setTopic('');
+      setSavingSchedule(false);
+      router.refresh();
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Network error creating schedule.'
+      );
+      setSavingSchedule(false);
+    }
+  }
+
+  async function handlePostAnnouncement(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
+    setErrorMessage(null);
+    setAnnSuccess(null);
+
+    if (annTitle.trim().length < 2 || annMessage.trim().length < 2) {
+      setErrorMessage('Enter both an announcement title and message.');
+      return;
+    }
+
+    setSendingAnn(true);
+    try {
+      const res = await fetch('/api/notifications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          target_scope: 'CLASSROOM',
+          classroom_id: classroom.id,
+          title: annTitle.trim(),
+          message: annMessage.trim(),
+        }),
+      });
+
+      const result = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setErrorMessage(result.error ?? 'Failed to send announcement.');
+        setSendingAnn(false);
+        return;
+      }
+
+      setAnnSuccess('Announcement broadcast to all enrolled students.');
+      setAnnTitle('');
+      setAnnMessage('');
+      setSendingAnn(false);
+      router.refresh();
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : 'Network error posting announcement.'
+      );
+      setSendingAnn(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link
+          href="/dashboard/teacher"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Teacher Dashboard</span>
+        </Link>
+      </div>
+
+      {/* Classroom Header */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700">
+                {classroom.subject_code}
+              </span>
+              <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                {formatYearAndSemester(
+                  classroom.academic_year,
+                  classroom.semester_term
+                )}
+              </span>
+              <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                {classroom.stream_name}
+              </span>
+              {classroom.is_active ? (
+                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                  Active
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+                  <Clock className="h-3 w-3" />
+                  Awaiting HoD Approval
+                </span>
+              )}
+            </div>
+            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900">
+              {classroom.subject_name}
+            </h1>
+            {department && (
+              <p className="mt-1 text-sm text-slate-600">
+                {department.college_name} · {department.university_name} ·{' '}
+                {department.department_name}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <TeacherAttendanceModal
+              classroomId={classroom.id}
+              subjectCode={classroom.subject_code}
+              subjectName={classroom.subject_name}
+              disabled={!classroom.is_active}
+            />
+            <div className="flex flex-col items-start gap-1 sm:items-end">
+              <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                Share Classroom ID
+              </span>
+              <CopyCodeButton
+                code={classroom.classroom_code}
+                label="Classroom ID"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {errorMessage && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      {/* Navigation Tabs */}
+      <div
+        role="tablist"
+        aria-label="Classroom sections"
+        className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'attendance'}
+          onClick={() => setActiveTab('attendance')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            activeTab === 'attendance'
+              ? 'bg-slate-900 text-white'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+          }`}
+        >
+          <Table2 className="h-4 w-4" />
+          <span>Attendance Sheet</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'requests'}
+          onClick={() => setActiveTab('requests')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            activeTab === 'requests'
+              ? 'bg-slate-900 text-white'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+          }`}
+        >
+          <UserCheck className="h-4 w-4" />
+          <span>Pending Student Approvals</span>
+          {pendingEnrollments.length > 0 && (
+            <span
+              className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                activeTab === 'requests'
+                  ? 'bg-amber-400 text-slate-900'
+                  : 'bg-amber-100 text-amber-800'
+              }`}
+            >
+              {pendingEnrollments.length}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'schedule'}
+          onClick={() => setActiveTab('schedule')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            activeTab === 'schedule'
+              ? 'bg-slate-900 text-white'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+          }`}
+        >
+          <CalendarPlus className="h-4 w-4" />
+          <span>Schedules &amp; Announcements</span>
+        </button>
+      </div>
+
+      {/* Tab 1: Excel-Style Attendance Grid */}
+      {activeTab === 'attendance' && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="mb-4">
+            <h2 className="text-lg font-bold text-slate-900">
+              Classroom Attendance Sheet
+            </h2>
+            <p className="text-xs text-slate-600">
+              Adjust the minimum attendance threshold, toggle individual `1`/`0`
+              records, chat via WhatsApp, or export `.csv`.
+            </p>
+          </div>
+          <AttendanceSpreadsheet matrix={matrix} editable showWhatsApp />
+        </section>
+      )}
+
+      {/* Tab 2: Pending Student Approvals & Approved Roster */}
+      {activeTab === 'requests' && (
+        <div className="space-y-6">
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
+              <UserCheck className="h-5 w-5 text-amber-600" />
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">
+                  Pending Student Requests ({pendingEnrollments.length})
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Verify each student&apos;s Roll Number, Registration Number,
+                  and Admit Card before approving individually.
+                </p>
+              </div>
+            </div>
+
+            {pendingEnrollments.length === 0 ? (
+              <p className="py-8 text-center text-sm text-slate-500">
+                No pending student join requests right now.
+              </p>
+            ) : (
+              <div className="mt-4 divide-y divide-slate-100">
+                {pendingEnrollments.map((item) => {
+                  const isBusy = busyStudentId === item.student_id;
+                  const sp = item.student_profile;
+                  return (
+                    <div
+                      key={item.student_id}
+                      className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-bold text-slate-900">
+                            {item.full_name}
+                          </span>
+                          {sp && (
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                              {formatYearAndSemester(
+                                sp.academic_year,
+                                sp.semester_term
+                              )}
+                            </span>
+                          )}
+                          {sp && (
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                              {sp.stream_name}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+                          <span>
+                            Roll No:{' '}
+                            <strong className="text-slate-800">
+                              {sp?.class_roll_no ?? 'N/A'}
+                            </strong>
+                          </span>
+                          <span>
+                            Reg No:{' '}
+                            <strong className="text-slate-800">
+                              {sp?.registration_no ?? 'N/A'}
+                            </strong>
+                          </span>
+                          <span>
+                            Admit Card:{' '}
+                            <strong className="text-slate-800">
+                              {sp?.admit_card_no ?? 'N/A'}
+                            </strong>
+                          </span>
+                        </div>
+
+                        <p className="text-xs text-slate-500">
+                          {item.email} · {item.phone}
+                        </p>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={isBusy || !classroom.is_active}
+                          onClick={() =>
+                            handleEnrollmentAction(item.student_id, 'APPROVE')
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {isBusy ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Check className="h-3.5 w-3.5" />
+                          )}
+                          <span>Approve</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={isBusy || !classroom.is_active}
+                          onClick={() =>
+                            handleEnrollmentAction(item.student_id, 'REJECT')
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                          <span>Reject</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
+              <Users className="h-5 w-5 text-emerald-600" />
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">
+                  Approved Students ({approvedEnrollments.length})
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Only approved students appear in the attendance grid and can
+                  mark live attendance.
+                </p>
+              </div>
+            </div>
+
+            {approvedEnrollments.length === 0 ? (
+              <p className="py-8 text-center text-sm text-slate-500">
+                No approved students enrolled yet.
+              </p>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <th className="py-2.5 pr-4">Roll No</th>
+                      <th className="py-2.5 pr-4">Student Name</th>
+                      <th className="py-2.5 pr-4">Reg No</th>
+                      <th className="py-2.5 pr-4">Admit Card</th>
+                      <th className="py-2.5 pr-4">Term</th>
+                      <th className="py-2.5">Stream</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
+                    {approvedEnrollments.map((item) => (
+                      <tr key={item.student_id}>
+                        <td className="py-3 pr-4 font-mono font-semibold text-slate-900">
+                          {item.student_profile?.class_roll_no ?? '—'}
+                        </td>
+                        <td className="py-3 pr-4 font-medium text-slate-900">
+                          {item.full_name}
+                        </td>
+                        <td className="py-3 pr-4">
+                          {item.student_profile?.registration_no ?? '—'}
+                        </td>
+                        <td className="py-3 pr-4">
+                          {item.student_profile?.admit_card_no ?? '—'}
+                        </td>
+                        <td className="py-3 pr-4">
+                          {item.student_profile
+                            ? formatYearAndSemester(
+                                item.student_profile.academic_year,
+                                item.student_profile.semester_term
+                              )
+                            : '—'}
+                        </td>
+                        <td className="py-3">
+                          {item.student_profile?.stream_name ?? '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {rejectedEnrollments.length > 0 && (
+              <p className="mt-4 text-xs text-slate-400">
+                {rejectedEnrollments.length} rejected request(s) archived.
+              </p>
+            )}
+          </section>
+        </div>
+      )}
+
+      {/* Tab 3: Schedule Creator & Classroom Announcements */}
+      {activeTab === 'schedule' && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Class Schedule Creator */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <CalendarPlus className="h-5 w-5 text-slate-700" />
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Schedule Class
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Automatically notifies all approved students in this
+                  classroom.
+                </p>
+              </div>
+            </div>
+
+            {scheduleSuccess && (
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>{scheduleSuccess}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleCreateSchedule} className="mt-4 space-y-3">
+              <div>
+                <label
+                  htmlFor="scheduled_date"
+                  className="mb-1 block text-xs font-medium text-slate-700"
+                >
+                  Date
+                </label>
+                <input
+                  id="scheduled_date"
+                  type="date"
+                  required
+                  value={scheduledDate}
+                  onChange={(e) => setScheduledDate(e.target.value)}
+                  disabled={savingSchedule || !classroom.is_active}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label
+                    htmlFor="start_time"
+                    className="mb-1 block text-xs font-medium text-slate-700"
+                  >
+                    Start Time
+                  </label>
+                  <input
+                    id="start_time"
+                    type="time"
+                    required
+                    value={startTime}
+                    onChange={(e) => setStartTime(e.target.value)}
+                    disabled={savingSchedule || !classroom.is_active}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="end_time"
+                    className="mb-1 block text-xs font-medium text-slate-700"
+                  >
+                    End Time (Optional)
+                  </label>
+                  <input
+                    id="end_time"
+                    type="time"
+                    value={endTime}
+                    onChange={(e) => setEndTime(e.target.value)}
+                    disabled={savingSchedule || !classroom.is_active}
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="schedule_topic"
+                  className="mb-1 block text-xs font-medium text-slate-700"
+                >
+                  Topic (Optional)
+                </label>
+                <input
+                  id="schedule_topic"
+                  type="text"
+                  maxLength={200}
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  disabled={savingSchedule || !classroom.is_active}
+                  placeholder="e.g. Deadlock Prevention & Banker's Algorithm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={savingSchedule || !classroom.is_active}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+              >
+                {savingSchedule && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>Create Class Schedule</span>
+              </button>
+            </form>
+
+            {schedules.length > 0 && (
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Upcoming Scheduled Sessions
+                </h3>
+                <ul className="mt-2 divide-y divide-slate-100 text-xs">
+                  {schedules.map((s) => (
+                    <li key={s.id} className="py-2">
+                      <span className="font-mono font-semibold text-slate-900">
+                        {s.scheduled_date} · {s.start_time.slice(0, 5)}
+                        {s.end_time ? `–${s.end_time.slice(0, 5)}` : ''}
+                      </span>
+                      {s.topic && (
+                        <p className="mt-0.5 text-slate-600">{s.topic}</p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+
+          {/* Classroom Announcements */}
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <Megaphone className="h-5 w-5 text-slate-700" />
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Classroom Announcement
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Push custom updates to all students in{' '}
+                  {classroom.subject_code}.
+                </p>
+              </div>
+            </div>
+
+            {annSuccess && (
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>{annSuccess}</span>
+              </div>
+            )}
+
+            <form onSubmit={handlePostAnnouncement} className="mt-4 space-y-3">
+              <div>
+                <label
+                  htmlFor="ann_title"
+                  className="mb-1 block text-xs font-medium text-slate-700"
+                >
+                  Title
+                </label>
+                <input
+                  id="ann_title"
+                  type="text"
+                  required
+                  maxLength={150}
+                  value={annTitle}
+                  onChange={(e) => setAnnTitle(e.target.value)}
+                  disabled={sendingAnn || !classroom.is_active}
+                  placeholder="e.g. Lab Assignment Deadline Extended"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="ann_message"
+                  className="mb-1 block text-xs font-medium text-slate-700"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="ann_message"
+                  rows={3}
+                  required
+                  maxLength={2000}
+                  value={annMessage}
+                  onChange={(e) => setAnnMessage(e.target.value)}
+                  disabled={sendingAnn || !classroom.is_active}
+                  placeholder="Write your announcement for the class…"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={sendingAnn || !classroom.is_active}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+              >
+                {sendingAnn && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>Send Announcement</span>
+              </button>
+            </form>
+
+            {announcements.length > 0 && (
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Recent Classroom Announcements
+                </h3>
+                <ul className="mt-2 divide-y divide-slate-100 text-xs">
+                  {announcements.map((a) => (
+                    <li key={a.id} className="py-2">
+                      <p className="font-semibold text-slate-900">{a.title}</p>
+                      <p className="mt-0.5 text-slate-600">{a.message}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

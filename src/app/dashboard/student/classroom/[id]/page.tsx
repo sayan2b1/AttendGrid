@@ -1,0 +1,107 @@
+import { Suspense } from 'react';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { AttendanceSpreadsheet } from '@/components/AttendanceSpreadsheet';
+import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
+import { formatYearAndSemester } from '@/lib/academic/format';
+import { requirePageRole } from '@/lib/auth/session';
+import { getStudentClassroomMatrixData } from '@/lib/data/dashboards';
+
+async function StudentClassroomMatrixContent({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const [{ profile, supabase }, { id }] = await Promise.all([
+    requirePageRole('STUDENT'),
+    params,
+  ]);
+
+  const data = await getStudentClassroomMatrixData(supabase, profile.id, id);
+  if (!data) {
+    notFound();
+  }
+
+  const { classroom, matrix } = data;
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <DashboardHeader
+        role={profile.role}
+        fullName={profile.full_name}
+        email={profile.email}
+        homeHref="/dashboard/student"
+      />
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        <div>
+          <Link
+            href="/dashboard/student"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Student Dashboard</span>
+          </Link>
+        </div>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700">
+              {classroom.subject_code}
+            </span>
+            <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {formatYearAndSemester(
+                classroom.academic_year,
+                classroom.semester_term
+              )}
+            </span>
+            <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {classroom.stream_name}
+            </span>
+          </div>
+          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900">
+            {classroom.subject_name}
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Instructor: {classroom.teacherName} · {classroom.collegeName}
+            {classroom.departmentName ? ` · ${classroom.departmentName}` : ''}
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="mb-4">
+            <h2 className="text-lg font-bold text-slate-900">
+              Class Attendance Sheet (Read-Only)
+            </h2>
+            <p className="text-xs text-slate-600">
+              Shows binary attendance records (`1`/`0`), totals, and eligibility
+              status for all enrolled classmates.
+            </p>
+          </div>
+          <AttendanceSpreadsheet
+            matrix={matrix}
+            editable={false}
+            showWhatsApp={false}
+            highlightStudentId={profile.id}
+          />
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default function StudentClassroomPage(
+  props: PageProps<'/dashboard/student/classroom/[id]'>
+) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-50 p-8">
+          <div className="mx-auto h-48 max-w-6xl animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        </div>
+      }
+    >
+      <StudentClassroomMatrixContent params={props.params} />
+    </Suspense>
+  );
+}
