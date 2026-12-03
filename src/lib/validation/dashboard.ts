@@ -108,3 +108,19 @@ export const createNotificationSchema = z
       });
     }
   });
+
+export const accountActionSchema = z
+  .object({
+    action: z.enum(['CLEAR_DATA', 'DELETE_ACCOUNT']),
+    confirmation: z.string().trim().min(1, 'Confirmation text is required.'),
+  })
+  .superRefine((data, ctx) => {
+    const expected = data.action === 'DELETE_ACCOUNT' ? 'DELETE' : 'CLEAR';
+    if (data.confirmation.toUpperCase() !== expected) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['confirmation'],
+        message: `Type "${expected}" to confirm this action.`,
+      });
+    }
+  });

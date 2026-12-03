@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Grid3X3 } from 'lucide-react';
+import { AccountSettingsModal } from '@/components/AccountSettingsModal';
 import { SignOutButton } from '@/components/SignOutButton';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import type { UserRole } from '@/types/database';
@@ -40,6 +41,7 @@ export function DashboardHeader({
         </Link>
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
+          <AccountSettingsModal email={email} role={role} />
           <SignOutButton />
         </div>
       </div>

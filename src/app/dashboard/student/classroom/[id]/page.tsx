@@ -74,7 +74,8 @@ async function StudentClassroomMatrixContent({
               Class Attendance Sheet (Read-Only)
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Shows binary attendance records (`1`/`0`), totals, and eligibility
+              Shows binary attendance records (<code className="font-mono">1</code>/
+              <code className="font-mono">0</code>), totals, and eligibility
               status for all enrolled classmates.
             </p>
           </div>

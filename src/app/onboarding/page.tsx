@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { Grid3X3, UserCheck } from 'lucide-react';
+import { AccountSettingsModal } from '@/components/AccountSettingsModal';
 import { SignOutButton } from '@/components/SignOutButton';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { OnboardingFlow } from '@/components/onboarding/OnboardingFlow';
@@ -101,6 +102,7 @@ export default function OnboardingPage() {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            <AccountSettingsModal />
             <SignOutButton />
           </div>
         </div>

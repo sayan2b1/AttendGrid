@@ -45,6 +45,7 @@ export function TeacherAttendanceModal({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const pollTickRef = useRef(0);
+  const stepRef = useRef<number>(0);
 
   const fetchLatestCode = useCallback(async (activeSessionId: string) => {
     try {
@@ -65,6 +66,7 @@ export function TeacherAttendanceModal({
         return;
       }
 
+      stepRef.current = Math.floor(Date.now() / 15000);
       setCode(data.code);
       setQrPayload(data.qrPayload);
       setSecondsRemaining(data.secondsRemaining ?? 15);
@@ -80,19 +82,19 @@ export function TeacherAttendanceModal({
       return;
     }
 
+    stepRef.current = Math.floor(Date.now() / 15000);
+
     const timer = window.setInterval(() => {
       pollTickRef.current += 1;
+      const nowMs = Date.now();
+      const currentStep = Math.floor(nowMs / 15000);
+      const elapsedMs = nowMs % 15000;
+      const remaining = Math.ceil((15000 - elapsedMs) / 1000) || 15;
 
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          void fetchLatestCode(sessionId);
-          return 15;
-        }
-        return prev - 1;
-      });
+      setSecondsRemaining(remaining);
 
-      // Refresh present student count every 3 seconds
-      if (pollTickRef.current % 3 === 0) {
+      if (currentStep !== stepRef.current || pollTickRef.current % 3 === 0) {
+        stepRef.current = currentStep;
         void fetchLatestCode(sessionId);
       }
     }, 1000);

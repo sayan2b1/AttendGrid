@@ -343,8 +343,10 @@ export function TeacherClassroomDetailClient({
               Classroom Attendance Sheet
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Adjust the minimum attendance threshold, toggle individual `1`/`0`
-              records, chat via WhatsApp, or export `.csv`.
+              Adjust the minimum attendance threshold, toggle individual{' '}
+              <code className="font-mono">1</code>/<code className="font-mono">0</code>{' '}
+              records, chat via WhatsApp, or export{' '}
+              <code className="font-mono">.csv</code>.
             </p>
           </div>
           <AttendanceSpreadsheet matrix={matrix} editable showWhatsApp />

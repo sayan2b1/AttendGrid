@@ -6,7 +6,7 @@ import { hasSupabaseServiceRoleEnv } from '@/lib/supabase/env';
 import { createAdminClient } from '@/lib/supabase/server';
 import { approveDeviceResetSchema } from '@/lib/validation/dashboard';
 
-export const DEVICE_RESET_TITLE_PREFIX = '[DEVICE_RESET_REQUEST]';
+const DEVICE_RESET_TITLE_PREFIX = '[DEVICE_RESET_REQUEST]';
 
 function deviceResetRedisKey(studentId: string): string {
   return `device_reset_pending:${studentId}`;
