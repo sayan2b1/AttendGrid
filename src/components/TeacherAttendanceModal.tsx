@@ -13,6 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { ModalDialog } from '@/components/ModalDialog';
 
 interface TeacherAttendanceModalProps {
   classroomId: string;
@@ -257,14 +258,17 @@ export function TeacherAttendanceModal({
         <span>Take Attendance</span>
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-0 backdrop-blur-xs sm:items-center sm:p-4 dark:bg-black/75"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="live-attendance-title"
-        >
-          <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-2xl sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+      <ModalDialog
+        open={open}
+        labelledBy="live-attendance-title"
+        onClose={
+          phase === 'live' || phase === 'locating' || phase === 'ending'
+            ? undefined
+            : handleClose
+        }
+        panelClassName="max-w-lg sm:p-6"
+        backdropClassName="bg-slate-900/60 dark:bg-black/75"
+      >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
               <div>
                 <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -427,9 +431,7 @@ export function TeacherAttendanceModal({
                 </div>
               </div>
             )}
-          </div>
-        </div>
-      )}
+      </ModalDialog>
     </>
   );
 }
