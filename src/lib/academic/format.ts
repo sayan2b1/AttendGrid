@@ -111,3 +111,38 @@ export function formatPhoneWithCountryCode(
   const digits = localNumber.replace(/\D/g, '');
   return `${cleanedCode}${digits}`;
 }
+
+/**
+ * Splits a stored E.164-like phone string into a selectable country code and numeric local part.
+ */
+export function splitPhoneWithCountryCode(phone: string): {
+  countryCode: string;
+  phoneNumber: string;
+} {
+  const compact = phone.trim().replace(/[^\d+]/g, '');
+  const sortedCodes = [...COUNTRY_CODE_OPTIONS].sort(
+    (a, b) => b.code.length - a.code.length
+  );
+
+  for (const option of sortedCodes) {
+    if (compact.startsWith(option.code)) {
+      return {
+        countryCode: option.code,
+        phoneNumber: compact.slice(option.code.length).replace(/\D/g, ''),
+      };
+    }
+  }
+
+  const genericMatch = compact.match(/^(\+\d{1,3})(\d{6,15})$/);
+  if (genericMatch) {
+    return {
+      countryCode: genericMatch[1],
+      phoneNumber: genericMatch[2],
+    };
+  }
+
+  return {
+    countryCode: '+91',
+    phoneNumber: compact.replace(/\D/g, ''),
+  };
+}

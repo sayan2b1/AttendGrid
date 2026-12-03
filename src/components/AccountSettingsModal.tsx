@@ -1,17 +1,21 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
   AlertTriangle,
   Eraser,
   Loader2,
+  Pencil,
   Trash2,
   UserCog,
   X,
 } from 'lucide-react';
 import { ModalDialog } from '@/components/ModalDialog';
+import { ProfileEditorForm } from '@/components/ProfileEditorForm';
 import { createClient } from '@/lib/supabase/client';
+import type { EditableUserProfile } from '@/lib/validation/profile';
 import type { UserRole } from '@/types/database';
 
 interface AccountSettingsModalProps {
@@ -20,6 +24,7 @@ interface AccountSettingsModalProps {
 }
 
 type PendingAction = 'CLEAR_DATA' | 'DELETE_ACCOUNT' | null;
+type ModalTab = 'profile' | 'danger';
 
 const ROLE_IMPACT_SUMMARY: Record<UserRole, string> = {
   HOD: 'Deletes your HoD profile, registered department (including its 8-character Department ID), faculty authorization links, all classrooms under your department, sessions, student attendance sheets, schedules, and broadcasts.',
@@ -33,18 +38,64 @@ export function AccountSettingsModal({
   email = null,
   role = null,
 }: AccountSettingsModalProps) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<ModalTab>(
+    role ? 'profile' : 'danger'
+  );
   const [resolvedEmail, setResolvedEmail] = useState<string | null>(email);
+  const [loadedProfile, setLoadedProfile] =
+    useState<EditableUserProfile | null>(null);
+  const [loadingProfile, setLoadingProfile] = useState(false);
+  const [profileLoadError, setProfileLoadError] = useState<string | null>(null);
+  const [savingProfile, setSavingProfile] = useState(false);
+
   const [pendingAction, setPendingAction] = useState<PendingAction>(null);
   const [confirmationText, setConfirmationText] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const effectiveRole = loadedProfile?.role ?? role;
+  const isBusy = submitting || savingProfile;
+
+  async function fetchEditableProfile() {
+    setLoadingProfile(true);
+    setProfileLoadError(null);
+
+    try {
+      const res = await fetch('/api/profile', { cache: 'no-store' });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        profile?: EditableUserProfile | null;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setProfileLoadError(data.error ?? 'Failed to load profile details.');
+        return;
+      }
+
+      setLoadedProfile(data.profile ?? null);
+      if (data.profile?.email) {
+        setResolvedEmail(data.profile.email);
+      }
+    } catch (err) {
+      setProfileLoadError(
+        err instanceof Error ? err.message : 'Network error loading profile.'
+      );
+    } finally {
+      setLoadingProfile(false);
+    }
+  }
+
   async function handleOpen() {
     setOpen(true);
+    setActiveTab(role ? 'profile' : 'danger');
     setPendingAction(null);
     setConfirmationText('');
     setErrorMessage(null);
+
+    const profilePromise = fetchEditableProfile();
 
     if (!resolvedEmail) {
       try {
@@ -57,10 +108,12 @@ export function AccountSettingsModal({
         // Optional email display lookup failure can be ignored safely.
       }
     }
+
+    await profilePromise;
   }
 
   function handleClose() {
-    if (submitting) {
+    if (isBusy) {
       return;
     }
     setOpen(false);
@@ -140,8 +193,8 @@ export function AccountSettingsModal({
       <button
         type="button"
         onClick={handleOpen}
-        aria-label="Account and data settings"
-        title="Manage account & clear/delete data"
+        aria-label="Profile and account settings"
+        title="Edit profile details, clear data, or delete account"
         className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm font-medium text-slate-700 shadow-xs transition hover:bg-slate-50 hover:text-slate-900 sm:px-3 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white"
       >
         <UserCog className="h-4 w-4" />
@@ -152,39 +205,120 @@ export function AccountSettingsModal({
         open={open}
         labelledBy="account-settings-title"
         onClose={handleClose}
-        closeDisabled={submitting}
+        closeDisabled={isBusy}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
-              <div>
-                <h2
-                  id="account-settings-title"
-                  className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
-                >
-                  Account &amp; Data Management
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {resolvedEmail ? resolvedEmail : 'Signed-in account'}
-                  {role ? ` · Role: ${role}` : ' · Pending setup'}
-                </p>
+          <div>
+            <h2
+              id="account-settings-title"
+              className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
+            >
+              Profile &amp; Account Settings
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              {resolvedEmail ? resolvedEmail : 'Signed-in account'}
+              {effectiveRole
+                ? ` · Role: ${effectiveRole}`
+                : ' · Pending setup'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleClose}
+            disabled={isBusy}
+            aria-label="Close account settings"
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {(effectiveRole || loadedProfile) && (
+          <div
+            role="tablist"
+            aria-label="Account sections"
+            className="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950/60"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'profile'}
+              disabled={isBusy}
+              onClick={() => setActiveTab('profile')}
+              className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activeTab === 'profile'
+                  ? 'bg-slate-900 text-white shadow-xs dark:bg-slate-100 dark:text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              }`}
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              <span>Edit Profile</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'danger'}
+              disabled={isBusy}
+              onClick={() => setActiveTab('danger')}
+              className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                activeTab === 'danger'
+                  ? 'bg-slate-900 text-white shadow-xs dark:bg-slate-100 dark:text-slate-900'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              }`}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>Data &amp; Deletion</span>
+            </button>
+          </div>
+        )}
+
+        {activeTab === 'profile' && (effectiveRole || loadingProfile) ? (
+          loadingProfile && !loadedProfile ? (
+            <div className="flex items-center justify-center gap-2.5 py-12 text-sm text-slate-600 dark:text-slate-400">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Loading profile details…</span>
+            </div>
+          ) : profileLoadError && !loadedProfile ? (
+            <div className="mt-4 space-y-3">
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                <span>{profileLoadError}</span>
               </div>
               <button
                 type="button"
-                onClick={handleClose}
-                disabled={submitting}
-                aria-label="Close account settings"
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                onClick={fetchEditableProfile}
+                className="min-h-10 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
-                <X className="h-5 w-5" />
+                Retry Loading Profile
               </button>
             </div>
-
+          ) : loadedProfile ? (
+            <ProfileEditorForm
+              profile={loadedProfile}
+              onBusyChange={setSavingProfile}
+              onSaved={(updated) => {
+                setLoadedProfile(updated);
+                setResolvedEmail(updated.email);
+                router.refresh();
+              }}
+            />
+          ) : (
+            <p className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+              Complete onboarding setup first to edit profile details.
+            </p>
+          )
+        ) : (
+          <>
             <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
               <p className="font-semibold text-slate-800 dark:text-slate-200">
                 What will be removed:
               </p>
               <p className="mt-1">
-                {role
-                  ? ROLE_IMPACT_SUMMARY[role]
+                {effectiveRole
+                  ? ROLE_IMPACT_SUMMARY[effectiveRole]
                   : 'Clears any saved account profile, passkey challenges, or associated records in PostgreSQL and Redis.'}
               </p>
             </div>
@@ -345,6 +479,8 @@ export function AccountSettingsModal({
                 )}
               </div>
             </div>
+          </>
+        )}
       </ModalDialog>
     </>
   );
