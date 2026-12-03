@@ -26,14 +26,14 @@ async function StudentClassroomMatrixContent({
   const { classroom, matrix } = data;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-dvh bg-slate-50 dark:bg-slate-950">
       <DashboardHeader
         role={profile.role}
         fullName={profile.full_name}
         email={profile.email}
         homeHref="/dashboard/student"
       />
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-7xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-8">
         <div>
           <Link
             href="/dashboard/student"
@@ -44,7 +44,7 @@ async function StudentClassroomMatrixContent({
           </Link>
         </div>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
               {classroom.subject_code}
@@ -59,7 +59,7 @@ async function StudentClassroomMatrixContent({
               {classroom.stream_name}
             </span>
           </div>
-          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="mt-2.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
             {classroom.subject_name}
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -68,7 +68,7 @@ async function StudentClassroomMatrixContent({
           </p>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-4">
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Class Attendance Sheet (Read-Only)
@@ -97,8 +97,8 @@ export default function StudentClassroomPage(
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8 dark:bg-slate-950">
-          <div className="mx-auto h-48 max-w-6xl animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+        <div className="min-h-dvh bg-slate-50 p-4 sm:p-8 dark:bg-slate-950">
+          <div className="mx-auto h-48 max-w-7xl animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
         </div>
       }
     >

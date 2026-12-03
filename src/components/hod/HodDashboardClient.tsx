@@ -42,6 +42,59 @@ interface HodDashboardClientProps {
   initialExplorer: HodExplorerResponse;
 }
 
+interface DeleteClassroomActionProps {
+  classroomId: string;
+  confirming: boolean;
+  isDeleting: boolean;
+  onRequestConfirm: (classroomId: string) => void;
+  onCancelConfirm: () => void;
+  onConfirmDelete: (classroomId: string) => void;
+}
+
+function DeleteClassroomAction({
+  classroomId,
+  confirming,
+  isDeleting,
+  onRequestConfirm,
+  onCancelConfirm,
+  onConfirmDelete,
+}: DeleteClassroomActionProps) {
+  if (confirming) {
+    return (
+      <div className="inline-flex items-center gap-1.5">
+        <button
+          type="button"
+          disabled={isDeleting}
+          onClick={() => onConfirmDelete(classroomId)}
+          className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60 sm:min-h-0 sm:px-2.5"
+        >
+          {isDeleting && <Loader2 className="h-3 w-3 animate-spin" />}
+          <span>Confirm</span>
+        </button>
+        <button
+          type="button"
+          disabled={isDeleting}
+          onClick={onCancelConfirm}
+          className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 sm:min-h-0 sm:px-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+        >
+          Cancel
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onRequestConfirm(classroomId)}
+      className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 sm:min-h-0 sm:px-2.5 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50"
+    >
+      <Trash2 className="h-3.5 w-3.5" />
+      <span>Delete</span>
+    </button>
+  );
+}
+
 export function HodDashboardClient({
   hodName,
   data,
@@ -77,7 +130,7 @@ export function HodDashboardClient({
 
   if (!department) {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-white p-6 shadow-xs dark:border-amber-800/60 dark:bg-slate-900">
+      <div className="rounded-2xl border border-amber-200 bg-white p-4 shadow-xs sm:p-6 dark:border-amber-800/60 dark:bg-slate-900">
         <h1 className="text-lg font-semibold text-amber-900 dark:text-amber-200">
           No Department Found
         </h1>
@@ -306,17 +359,17 @@ export function HodDashboardClient({
   return (
     <div className="space-y-6">
       {/* Department Header Card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
+          <div className="flex items-start gap-3 sm:gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white sm:h-11 sm:w-11 dark:bg-slate-100 dark:text-slate-900">
               <Building2 className="h-5 w-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Head of Department · {hodName}
               </p>
-              <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <h1 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
                 {department.department_name}
               </h1>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -351,7 +404,7 @@ export function HodDashboardClient({
       <HodRecordExplorer initialExplorer={initialExplorer} />
 
       {/* Pending Teacher Approval Queue */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800">
           <UserCheck className="h-5 w-5 text-amber-600 dark:text-amber-400" />
           <div>
@@ -416,7 +469,7 @@ export function HodDashboardClient({
                       onClick={() =>
                         handleTeacherApproval(teacher.teacher_id, 'APPROVE')
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60 sm:min-h-0 sm:flex-none"
                     >
                       {isBusy ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -432,7 +485,7 @@ export function HodDashboardClient({
                       onClick={() =>
                         handleTeacherApproval(teacher.teacher_id, 'REJECT')
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60 sm:min-h-0 sm:flex-none dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50"
                     >
                       <X className="h-3.5 w-3.5" />
                       <span>Reject</span>
@@ -446,7 +499,7 @@ export function HodDashboardClient({
       </section>
 
       {/* Faculty Directory */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800">
           <Users className="h-5 w-5 text-slate-700 dark:text-slate-300" />
           <div>
@@ -503,7 +556,7 @@ export function HodDashboardClient({
                         isRevoked ? 'APPROVED' : 'REVOKED'
                       )
                     }
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition disabled:opacity-60 ${
+                    className={`inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition disabled:opacity-60 sm:min-h-0 sm:w-auto ${
                       isRevoked
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/50'
                         : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50'
@@ -528,7 +581,7 @@ export function HodDashboardClient({
       </section>
 
       {/* Department Classrooms Table */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800">
           <BookOpen className="h-5 w-5 text-slate-700 dark:text-slate-300" />
           <div>
@@ -547,110 +600,158 @@ export function HodDashboardClient({
             No classrooms created in this department yet.
           </p>
         ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                  <th className="py-2.5 pr-4">Subject</th>
-                  <th className="py-2.5 pr-4">Code</th>
-                  <th className="py-2.5 pr-4">Teacher</th>
-                  <th className="py-2.5 pr-4">Term &amp; Stream</th>
-                  <th className="py-2.5 pr-4">Status</th>
-                  <th className="py-2.5 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-xs text-slate-700 dark:divide-slate-800 dark:text-slate-300">
-                {classrooms.map((c) => {
-                  const isDeleting = busyKey === `delete:${c.id}`;
-                  const confirming = confirmDeleteId === c.id;
-                  return (
-                    <tr key={c.id}>
-                      <td className="py-3 pr-4">
-                        <div className="font-semibold text-slate-900 dark:text-slate-100">
+          <>
+            {/* Mobile card layout */}
+            <div className="mt-4 space-y-3 md:hidden">
+              {classrooms.map((c) => {
+                const isDeleting = busyKey === `delete:${c.id}`;
+                const confirming = confirmDeleteId === c.id;
+                return (
+                  <div
+                    key={c.id}
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/60"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                           {c.subject_name}
-                        </div>
-                        <div className="font-mono text-slate-500 dark:text-slate-400">
+                        </p>
+                        <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                           {c.subject_code}
-                        </div>
-                      </td>
-                      <td className="py-3 pr-4">
-                        <CopyCodeButton
-                          code={c.classroom_code}
-                          label="Classroom ID"
-                        />
-                      </td>
-                      <td className="py-3 pr-4">
-                        <div className="font-medium text-slate-900 dark:text-slate-100">
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                          c.is_active
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300'
+                            : 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200'
+                        }`}
+                      >
+                        {c.is_active ? 'Active' : 'Pending'}
+                      </span>
+                    </div>
+
+                    <div className="mt-2.5 space-y-1 text-xs text-slate-600 dark:text-slate-400">
+                      <p>
+                        <span className="font-medium text-slate-800 dark:text-slate-200">
                           {c.teacher_name}
-                        </div>
-                        <div className="text-slate-500 dark:text-slate-400">{c.teacher_email}</div>
-                      </td>
-                      <td className="py-3 pr-4">
-                        <div>
-                          {formatYearAndSemester(
-                            c.academic_year,
-                            c.semester_term
-                          )}
-                        </div>
-                        <div className="text-slate-500 dark:text-slate-400">{c.stream_name}</div>
-                      </td>
-                      <td className="py-3 pr-4">
-                        <span
-                          className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                            c.is_active
-                              ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300'
-                              : 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200'
-                          }`}
-                        >
-                          {c.is_active ? 'Active' : 'Pending'}
-                        </span>
-                      </td>
-                      <td className="py-3 text-right">
-                        {confirming ? (
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              disabled={isDeleting}
-                              onClick={() => handleDeleteClassroom(c.id)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
-                            >
-                              {isDeleting && (
-                                <Loader2 className="h-3 w-3 animate-spin" />
-                              )}
-                              <span>Confirm</span>
-                            </button>
-                            <button
-                              type="button"
-                              disabled={isDeleting}
-                              onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-                            >
-                              Cancel
-                            </button>
+                        </span>{' '}
+                        · {c.teacher_email}
+                      </p>
+                      <p>
+                        {formatYearAndSemester(
+                          c.academic_year,
+                          c.semester_term
+                        )}{' '}
+                        · {c.stream_name}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5 dark:border-slate-800">
+                      <CopyCodeButton
+                        code={c.classroom_code}
+                        label="Classroom ID"
+                      />
+                      <DeleteClassroomAction
+                        classroomId={c.id}
+                        confirming={confirming}
+                        isDeleting={isDeleting}
+                        onRequestConfirm={setConfirmDeleteId}
+                        onCancelConfirm={() => setConfirmDeleteId(null)}
+                        onConfirmDelete={handleDeleteClassroom}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Laptop/desktop table layout */}
+            <div className="mt-4 hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                    <th className="py-2.5 pr-4">Subject</th>
+                    <th className="py-2.5 pr-4">Code</th>
+                    <th className="py-2.5 pr-4">Teacher</th>
+                    <th className="py-2.5 pr-4">Term &amp; Stream</th>
+                    <th className="py-2.5 pr-4">Status</th>
+                    <th className="py-2.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs text-slate-700 dark:divide-slate-800 dark:text-slate-300">
+                  {classrooms.map((c) => {
+                    const isDeleting = busyKey === `delete:${c.id}`;
+                    const confirming = confirmDeleteId === c.id;
+                    return (
+                      <tr key={c.id}>
+                        <td className="py-3 pr-4">
+                          <div className="font-semibold text-slate-900 dark:text-slate-100">
+                            {c.subject_name}
                           </div>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setConfirmDeleteId(c.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50"
+                          <div className="font-mono text-slate-500 dark:text-slate-400">
+                            {c.subject_code}
+                          </div>
+                        </td>
+                        <td className="py-3 pr-4">
+                          <CopyCodeButton
+                            code={c.classroom_code}
+                            label="Classroom ID"
+                          />
+                        </td>
+                        <td className="py-3 pr-4">
+                          <div className="font-medium text-slate-900 dark:text-slate-100">
+                            {c.teacher_name}
+                          </div>
+                          <div className="text-slate-500 dark:text-slate-400">
+                            {c.teacher_email}
+                          </div>
+                        </td>
+                        <td className="py-3 pr-4">
+                          <div>
+                            {formatYearAndSemester(
+                              c.academic_year,
+                              c.semester_term
+                            )}
+                          </div>
+                          <div className="text-slate-500 dark:text-slate-400">
+                            {c.stream_name}
+                          </div>
+                        </td>
+                        <td className="py-3 pr-4">
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                              c.is_active
+                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                : 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/50 dark:text-amber-200'
+                            }`}
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
-                            <span>Delete</span>
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                            {c.is_active ? 'Active' : 'Pending'}
+                          </span>
+                        </td>
+                        <td className="py-3 text-right">
+                          <DeleteClassroomAction
+                            classroomId={c.id}
+                            confirming={confirming}
+                            isDeleting={isDeleting}
+                            onRequestConfirm={setConfirmDeleteId}
+                            onCancelConfirm={() => setConfirmDeleteId(null)}
+                            onConfirmDelete={handleDeleteClassroom}
+                          />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
 
       {/* Targeted Notification Broadcaster & Recent Alerts */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
             <Megaphone className="h-5 w-5 text-slate-700 dark:text-slate-300" />
             <div>
@@ -686,7 +787,7 @@ export function HodDashboardClient({
                   setBroadcastScope(e.target.value as NotificationTargetScope)
                 }
                 disabled={sendingBroadcast}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:border-slate-900 focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
               >
                 <option value="DEPARTMENT">Entire Department</option>
                 <option value="STREAM">Specific Stream</option>
@@ -707,7 +808,7 @@ export function HodDashboardClient({
                   value={broadcastStream}
                   onChange={(e) => setBroadcastStream(e.target.value)}
                   disabled={sendingBroadcast}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:border-slate-900 focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
                 >
                   {streamOptions.length === 0 ? (
                     <option value="">No streams available yet</option>
@@ -735,7 +836,7 @@ export function HodDashboardClient({
                   value={broadcastClassroomId}
                   onChange={(e) => setBroadcastClassroomId(e.target.value)}
                   disabled={sendingBroadcast}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:border-slate-900 focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
                 >
                   {classrooms.length === 0 ? (
                     <option value="">No classrooms available yet</option>
@@ -766,7 +867,7 @@ export function HodDashboardClient({
                 onChange={(e) => setBroadcastTitle(e.target.value)}
                 disabled={sendingBroadcast}
                 placeholder="e.g. Internal Assessment Schedule Notice"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400"
               />
             </div>
 
@@ -786,14 +887,14 @@ export function HodDashboardClient({
                 onChange={(e) => setBroadcastMessage(e.target.value)}
                 disabled={sendingBroadcast}
                 placeholder="Write your announcement…"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-400"
               />
             </div>
 
             <button
               type="submit"
               disabled={sendingBroadcast}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
             >
               {sendingBroadcast && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>Publish Broadcast</span>
@@ -801,7 +902,7 @@ export function HodDashboardClient({
           </form>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
             <Bell className="h-4 w-4 text-slate-700 dark:text-slate-300" />
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
@@ -835,7 +936,7 @@ export function HodDashboardClient({
       </div>
 
       {/* Semester Promotion Rollover Utility */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4 dark:border-slate-800">
           <ArrowUpRight className="h-5 w-5 text-slate-700 dark:text-slate-300" />
           <div>
@@ -872,7 +973,7 @@ export function HodDashboardClient({
               value={promoteStream}
               onChange={(e) => setPromoteStream(e.target.value)}
               disabled={promotingCohort}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-medium text-slate-900 focus:border-slate-900 focus:outline-none sm:text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
             >
               <option value="ALL">All Streams</option>
               {streamOptions.map((streamName) => (
@@ -897,7 +998,7 @@ export function HodDashboardClient({
                 setPromoteYear(Number(e.target.value) as AcademicYear)
               }
               disabled={promotingCohort}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-medium text-slate-900 focus:border-slate-900 focus:outline-none sm:text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
             >
               {ACADEMIC_YEAR_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -921,7 +1022,7 @@ export function HodDashboardClient({
                 setPromoteSemester(Number(e.target.value) as SemesterTerm)
               }
               disabled={promotingCohort}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-slate-900 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-medium text-slate-900 focus:border-slate-900 focus:outline-none sm:text-xs dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-400"
             >
               {SEMESTER_TERM_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -935,7 +1036,7 @@ export function HodDashboardClient({
             <button
               type="submit"
               disabled={promotingCohort || !nextCohortTerm}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
             >
               {promotingCohort ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

@@ -52,14 +52,14 @@ export function ThemeToggle() {
             aria-label={option.title}
             aria-pressed={active}
             title={option.title}
-            className={`inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium transition ${
+            className={`inline-flex min-h-8 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition sm:px-2.5 sm:py-1.5 ${
               active
                 ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-slate-100'
                 : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{option.label}</span>
+            <span className="hidden lg:inline">{option.label}</span>
           </button>
         );
       })}
